@@ -97,6 +97,19 @@ resource "aws_security_group" "open_sg" {
 # Note: there is intentionally NO aws_cloudtrail resource in this file.
 # IaC Sentinel will flag this as a MEDIUM severity issue.
 
+# ── FLAW 5: Unencrypted RDS instance (HIGH) ──────────────────────────────
+resource "aws_db_instance" "unencrypted_db" {
+  identifier        = "demo-bad-db"
+  engine            = "mysql"
+  instance_class    = "db.t3.micro"
+  allocated_storage = 20
+  username          = "admin"
+  password          = "SuperSecret123!"  # <-- HIGH: hardcoded credential
+  storage_encrypted = false              # <-- HIGH: no encryption at rest
+  publicly_accessible = true             # <-- HIGH: exposed to internet
+  skip_final_snapshot = true
+}
+
 # ── A normal resource (should not be flagged) ────────────────────────────
 resource "aws_s3_bucket" "private_bucket" {
   bucket = "my-demo-private-bucket-12345"
