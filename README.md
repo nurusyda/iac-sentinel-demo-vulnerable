@@ -1,11 +1,7 @@
 # IaC-Sentinel demo target — deliberately vulnerable
 
-Intentionally misconfigured Terraform, used as a test target for
-[IaC-Sentinel](https://github.com/nurusyda/IaC-Sentinel).
-
-**Do not deploy. Do not copy into real infrastructure.** Every
-misconfiguration here is present on purpose so the scanner has something
-to find.
+Test fixture for [IaC-Sentinel](https://github.com/nurusyda/IaC-Sentinel).
+Every misconfiguration is present on purpose.
 
 | # | Severity | Flaw |
 |---|---|---|
@@ -17,3 +13,5 @@ to find.
 
 Also includes one correctly configured private S3 bucket as a negative
 control: a scanner that flags it is producing a false positive.
+
+**Do not deploy. Do not copy into real infrastructure.**
